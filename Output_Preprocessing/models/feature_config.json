@@ -1,0 +1,48 @@
+{
+  "categorical_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    19
+  ],
+  "numerical_indices": [
+    0,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21
+  ],
+  "categorical_cardinalities": [
+    37,
+    2,
+    2,
+    2,
+    1,
+    196,
+    218,
+    4885,
+    11451,
+    2,
+    1,
+    2,
+    2,
+    2,
+    90
+  ],
+  "num_categorical": 15,
+  "num_numerical": 7,
+  "total_features": 22
+}

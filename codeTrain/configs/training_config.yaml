@@ -1,0 +1,146 @@
+
+framework: pytorch           
+
+num_clients: 2                
+num_rounds: 30                
+local_epochs: 15               
+batch_size: 1024               
+random_seed: 42               
+
+model:
+  input_dim: 46               
+  num_classes: 34             
+  dropout_rate: 0.3           
+  activation: relu            
+  output_activation: softmax  
+
+
+tabtransformer:
+  embedding_dim: 32           
+  num_transformer_layers: 2   
+  num_attention_heads: 4      
+  ff_hidden_dim: 128          
+  dropout_rate: 0.1           
+  attention_dropout: 0.1      
+  use_cls_token: true         
+
+
+features:
+  categorical_indices: []     
+  numerical_indices: []       
+  
+  
+  
+  categorical_cardinalities: []  
+  
+  
+  
+  
+
+
+optimizer:
+  type: adam                  
+  learning_rate: 0.0005       
+  beta_1: 0.9                 
+  beta_2: 0.999               
+  epsilon: 1.0e-7             
+
+loss_function: sparse_categorical_crossentropy  
+metrics: [accuracy]           
+
+
+data:
+  test_split_ratio: 0.2       
+  chunk_size: 50000           
+  normalization: minmax       
+  partition_strategy: non_iid 
+  
+  non_iid_config:
+    client_0: [DDoS]          
+    client_1: [Recon]         
+    client_2: [Web]           
+    client_3: [Mirai]         
+    client_4: [Mixed]         
+
+
+paths:
+  output_dir: ../Output_Preprocessing
+  models_dir: models
+  metrics_dir: metrics
+  data_dir: data
+  
+  
+  global_model: global_model.h5
+  scaler: scaler.pkl
+  label_encoder: label_encoder.pkl
+  labels_json: labels.json
+  training_history: training_history.json
+  metrics_report: metrics_report.json
+
+
+training:
+  early_stopping: false       
+  early_stopping_patience: 10 
+  save_checkpoints: true      
+  checkpoint_frequency: 10    
+  verbose: 1                  
+
+
+evaluation:
+  confusion_matrix: true      
+  per_class_metrics: true     
+  visualizations: true        
+  
+  
+  figure_size: [12, 10]       
+  dpi: 300                    
+  color_map: Blues            
+
+
+gsa:
+  enabled: true
+  num_features_to_select: 20
+  
+  
+  max_iterations: 30           
+  population_size: 15          
+  
+  
+  gravitational_constant: 100.0
+  alpha: 20.0
+  
+  
+  use_sample: true
+  sample_fraction: 0.05        
+  random_seed: 42
+
+  
+  output_dir: ../Output_Preprocessing/gsa_results
+  selected_features_json: selected_features.json
+  convergence_plot: gsa_convergence.png
+  feature_importance_json: feature_importance.json
+
+
+aggregation:
+  method: fedmade               
+  
+  
+  fedmade:
+    use_client_metrics: true    
+    layer_matching: true        
+    contribution_threshold: 0.2 
+    accuracy_weight: 0.8        
+    loss_weight: 0.2            
+    normalize_scores: true      
+    verbose: true               
+    
+    
+    output_dir: ../Output_Preprocessing/aggregation_metrics
+    contribution_scores_json: contribution_scores.json
+    client_metrics_json: client_metrics.json
+
+
+experimental:
+  use_sample_data: false      
+  sample_fraction: 0.1        
+  debug_mode: false           

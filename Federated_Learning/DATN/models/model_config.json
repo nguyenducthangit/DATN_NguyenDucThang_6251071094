@@ -1,0 +1,50 @@
+{
+    "model_type": "tabtransformer",
+    "hyperparameters": {
+        "categories": [],
+        "num_continuous": 22,
+        "dim": 256,
+        "dim_out": 7,
+        "depth": 8,
+        "heads": 8,
+        "attn_dropout": 0.4,
+        "ff_dropout": 0.4,
+        "mlp_hidden_mults": [
+            4,
+            2
+        ]
+    },
+    "feature_names": [
+        "Header_Length",
+        "Protocol Type",
+        "Time_To_Live",
+        "Rate",
+        "fin_flag_number",
+        "syn_flag_number",
+        "rst_flag_number",
+        "psh_flag_number",
+        "ack_flag_number",
+        "HTTP",
+        "HTTPS",
+        "TCP",
+        "UDP",
+        "ICMP",
+        "Tot sum",
+        "Min",
+        "Max",
+        "AVG",
+        "Std",
+        "Tot size",
+        "IAT",
+        "Number"
+    ],
+    "attack_classes": [
+        "benign",
+        "brute force",
+        "ddos",
+        "dos",
+        "mirai",
+        "recon",
+        "web-based"
+    ]
+}

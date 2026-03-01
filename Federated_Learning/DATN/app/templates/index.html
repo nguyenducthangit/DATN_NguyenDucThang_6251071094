@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <div class="home-container">
+        <div class="header-container">
+            <h1 class="home-header">Hệ thống Phát hiện Tấn công</h1>
+            <div id="status-display" class="status-normal">Status: Loading...</div>
+        </div>
+        
+        <div class="main-content">
+            <p>Chào mừng đến với Hệ thống Phát hiện Tấn công. Hệ thống đang giám sát mạng của chúng tôi để phát hiện các cuộc tấn công mạng tiềm ẩn.</p>
+            <p>Sử dụng liên kết bên dưới để truy cập các tính năng của hệ thống:</p>
+            
+            <div class="links">
+                <a href="/dashboard/" class="dashboard-link">Vào Dashboard</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

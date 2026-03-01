@@ -1,0 +1,70 @@
+# Dataset files (large CSV files)
+*.csv
+dataset/
+/dataset/
+/datasets/
+
+# Output directories
+Output/
+/Output/
+
+# Model files (PyTorch, Pickle, HDF5)
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.onnx
+*.pb
+
+# Logs
+*.log
+logs/
+/logs/
+
+# Images generated during training
+*.png
+*.jpg
+*.jpeg
+*.gif
+images/
+/images/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Environment
+.env
+venv/
+env/
+ENV/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+*.pth
+*.h5
+__pycache__/
+datasets/
+logs/
+.agent/
+*.md
+openspec/
+*.pyc
+__pycache__/

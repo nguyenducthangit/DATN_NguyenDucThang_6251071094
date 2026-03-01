@@ -1,0 +1,12 @@
+scapy
+flask
+dash
+scikit-learn
+pandas
+numpy
+joblib
+plotly
+setuptools
+psutil
+torch>=2.0.0,<2.5.0
+tab-transformer-pytorch>=0.2.1
